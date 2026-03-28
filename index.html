@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Happy birthday</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=New+Rocker&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Underdog&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
+    ></script>
+  </head>
+  <body>
+    <div id="loader">
+      <div class="loader-content">
+        <h2 class="loader-title">Enter password</h2>
+
+        <input
+          type="password"
+          id="passwordInput"
+          placeholder="••••••••"
+          autocomplete="off"
+          maxlength="8"
+        />
+
+        <button type="button" id="enterBtn">Enter</button>
+
+        <p id="errorText"></p>
+      </div>
+    </div>
+
+    <div id="app">
+      <header>
+        <h1>Happy birthday, darling</h1>
+      </header>
+      <main>
+        <div class="viewer-shell">
+          <div class="viewer-wrapper">
+            <model-viewer
+              src="model.glb"
+              alt="3D birthday model"
+              auto-rotate
+              auto-rotate-delay="0"
+              rotation-per-second="15deg"
+              camera-controls
+              camera-orbit="0deg 75deg 2.5m"
+              field-of-view="30deg"
+              enable-pan
+              touch-action="pan-y"
+              shadow-intensity="0.65"
+              shadow-softness="0.8"
+              exposure="0.7"
+              environment-image="https://modelviewer.dev/shared-assets/environments/neutral.hdr"
+              skybox-image="https://modelviewer.dev/shared-assets/environments/neutral.hdr"
+              interaction-prompt="none"
+            ></model-viewer>
+            <div class="fog-overlay" aria-hidden="true"></div>
+            <div class="vignette" aria-hidden="true"></div>
+          </div>
+
+          <button type="button" id="openPoemBtn"></button>
+
+          <div id="poemModal" class="modal">
+            <div class="modal-content">
+              <span class="close">&times;</span>
+              <div class="poem-text">
+                <p>Я може іноді незграбний,</p>
+                <p>Поводжусь іноді, як гад.</p>
+                <p>Та це не відміняє факту,</p>
+                <p>Що ти як сонце у очах.</p>
+                <p>Все красотою осліпляєш,</p>
+                <p>І яскравіше всіх палаєш.</p>
+                <p>На цілий світ нема таких,</p>
+                <p>Якою народилась ти.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="script.js" defer></script>
+  </body>
+</html>

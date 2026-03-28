@@ -1,0 +1,451 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #151515;
+  --bg-elevated: #181818;
+  --card: #1c1c1c;
+}
+
+@keyframes bg-drift {
+  0% {
+    background-position: 0% 25%, 100% 75%;
+  }
+  50% {
+    background-position: 85% 50%, 15% 50%;
+  }
+  100% {
+    background-position: 0% 25%, 100% 75%;
+  }
+}
+
+@keyframes fogMove {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-2%, 2%) scale(1.05);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes pearlShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: #e5e5e5;
+  isolation: isolate;
+  position: relative;
+}
+
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #121212;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#loader.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-content {
+  text-align: center;
+  max-width: 320px;
+  width: 90%;
+}
+
+.loader-title {
+  margin: 0 0 20px;
+  font-family: "New Rocker", "Inter", system-ui, sans-serif;
+  font-size: clamp(28px, 6vw, 36px);
+  font-weight: 600;
+  color: #e5e5e5;
+}
+
+#passwordInput {
+  width: 100%;
+  padding: 12px 14px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  color: #fff;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+#passwordInput:focus {
+  border-color: #6a5acd;
+  background: #202020;
+}
+
+#passwordInput.input-error {
+  animation: shake 0.3s ease;
+}
+
+#enterBtn {
+  margin-top: 12px;
+  width: 100%;
+  padding: 12px;
+  background: #1f1f1f;
+  border: 1px solid #2a2a2a;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+#enterBtn:hover {
+  background: #2a2a2a;
+  border-color: #6a5acd;
+}
+
+#errorText {
+  margin: 10px 0 0;
+  color: #ff4d4d;
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+#errorText.show {
+  opacity: 1;
+}
+
+#app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+#app.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+  background:
+    radial-gradient(
+      ellipse 85% 70% at 18% 28%,
+      rgba(255, 255, 255, 0.05),
+      transparent 52%
+    ),
+    radial-gradient(
+      ellipse 75% 65% at 88% 72%,
+      rgba(0, 0, 0, 0.35),
+      transparent 48%
+    );
+  background-size: 140% 140%, 150% 150%;
+  background-position: 0% 20%, 100% 80%;
+  animation: bg-drift 32s linear infinite;
+}
+
+header {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  padding: clamp(20px, 4vw, 28px) clamp(1rem, 5vw, 2rem);
+  background-color: var(--bg-elevated);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+header:hover h1 {
+  color: #f5f5f5;
+}
+
+h1 {
+  margin: 0;
+  padding: 0;
+  font-family: "New Rocker", "Inter", system-ui, -apple-system, sans-serif;
+  font-size: clamp(1.75rem, 5vw, 3.75rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: #e5e5e5;
+  transition: color 0.2s ease;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  background-color: var(--bg);
+}
+
+.viewer-shell {
+  display: flex;
+  flex-direction: column;
+  width: min(92vw, 800px);
+  max-width: 800px;
+  height: min(70vh, 600px);
+  padding: clamp(16px, 2.2vw, 24px);
+  background-color: var(--card);
+  border-radius: 12px;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.viewer-wrapper {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.fog-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  background:
+    radial-gradient(
+      circle at 30% 70%,
+      rgba(255, 255, 255, 0.07),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 70% 30%,
+      rgba(255, 255, 255, 0.06),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 255, 255, 0.05),
+      transparent 70%
+    );
+  animation: fogMove 30s infinite ease-in-out;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 0, 0, 0) 55%,
+    rgba(0, 0, 0, 0.25) 75%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+model-viewer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  cursor: default;
+  background-color: transparent;
+  touch-action: pan-y;
+}
+
+model-viewer:focus {
+  outline: none;
+}
+
+#openPoemBtn {
+  position: relative;
+  width: 100%;
+  padding: 16px 0;
+  margin-top: 5px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #4a4a4a,
+    #5c5c5c,
+    #6a6a6a,
+    #a0a0a0,
+    #c8c8c8,
+    #f0f0f0,
+    #c0c0c0,
+    #909090,
+    #6a6a6a,
+    #4a4a4a
+  );
+  background-size: 400% 400%;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: pearlShimmer 10s ease infinite;
+}
+
+#openPoemBtn::before {
+  content: "❤";
+  font-family: "Underdog", cursive;
+  font-size: 24px;
+  color: #000;
+  z-index: 2;
+  position: relative;
+  line-height: 1;
+}
+
+#openPoemBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+}
+
+.modal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+  z-index: 9999;
+  overflow-y: auto;
+  padding: 24px 0;
+  pointer-events: none;
+}
+
+.modal.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background-color: #121212;
+  border-radius: 16px;
+  padding: 32px 24px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  transform: scale(0.8);
+  transition: transform 0.5s ease;
+  flex-shrink: 0;
+}
+
+.modal.show .modal-content {
+  transform: scale(1);
+}
+
+.poem-text p {
+  font-family: "Underdog", cursive;
+  font-size: 18px;
+  color: #fff;
+  margin: 8px 0;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.modal .close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-size: 28px;
+  color: #fff;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.3s ease;
+  line-height: 1;
+}
+
+.modal .close:hover {
+  color: #6a5acd;
+  transform: rotate(90deg);
+}
+
+@media (min-width: 769px) {
+  .viewer-shell {
+    width: min(95vw, 1100px);
+    max-width: 1100px;
+    height: min(80vh, 800px);
+    padding: clamp(16px, 2.2vw, 24px);
+  }
+}
+
+@media (max-width: 768px) {
+  main {
+    padding-left: clamp(12px, 4vw, 16px);
+    padding-right: clamp(12px, 4vw, 16px);
+    padding-top: clamp(0.5rem, 2vw, 1rem);
+    padding-bottom: clamp(0.5rem, 2vw, 1rem);
+  }
+
+  .viewer-shell {
+    width: 100%;
+    max-width: none;
+    height: min(68vh, 640px);
+  }
+
+  .vignette {
+    background: radial-gradient(
+      circle at center,
+      rgba(0, 0, 0, 0) 60%,
+      rgba(0, 0, 0, 0.2) 80%,
+      rgba(0, 0, 0, 0.4) 100%
+    );
+  }
+}
